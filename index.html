@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>MSE of Sample Means vs Population Mean</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root { --ink:#0f172a; --blue:#0369a1; --muted:#f1f5f9; --bg:#f8fafc; --card:#fff; --line:#e5e7eb; --pill:#e0f2fe; --good:#065f46; --goodbg:#ecfdf5; --warn:#991b1b; --warnbg:#fee2e2; }
+    body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
+    h1 { color:var(--blue); margin:0 0 8px; }
+    h2 { margin: 8px 0; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius: 12px; padding: 16px; margin: 16px 0; box-shadow:0 1px 4px rgba(0,0,0,0.05); }
+    .pill { display:inline-block; background:var(--pill); padding:6px 10px; border-radius:999px; margin:3px; font-weight:600; }
+    table { width:100%; border-collapse: collapse; margin-top:12px; }
+    th, td { border:1px solid var(--line); padding:8px; text-align:center; }
+    th { background:var(--muted); }
+    input { width:90px; max-width:28vw; padding:4px; border:1px solid var(--line); border-radius:6px; text-align:center; }
+    .btn { background:var(--blue); color:#fff; border:0; border-radius:6px; padding:6px 12px; cursor:pointer; margin-top:8px; }
+    .result { margin-top:6px; padding:6px; background:var(--bg); border:1px solid var(--line); border-radius:6px; }
+    .success { background:var(--goodbg); border:1px solid #bbf7d0; color:#065f46; border-radius:8px; padding:10px; margin-top:12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .note { font-size: 0.95rem; color:#334155; }
+    .gate { background:var(--warnbg); border:1px solid #fecaca; color:#991b1b; border-radius:8px; padding:10px; margin-top:8px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>MSE Playground: Sample Means vs. Population Mean</h1>
+    <p class="note">We compare “sample means” to the population mean μ, then compute the Mean Squared Error (MSE).</p>
+
+    <!-- Formula refresher -->
+    <section class="card">
+      <h2>Formula</h2>
+      <p class="mono">MSE = (1 ÷ n) · Σ (x̄ᵢ − μ)²</p>
+      <ul>
+        <li><b>x̄ᵢ</b>: each sample mean</li>
+        <li><b>μ</b>: population mean</li>
+        <li><b>n</b>: how many sample means</li>
+      </ul>
+    </section>
+
+    <!-- Example (different from practice) -->
+    <section class="card">
+      <h2>Example Walkthrough</h2>
+      <p>Sample means (new set):
+        <span class="pill">4</span><span class="pill">6</span>
+        <span class="pill">6</span><span class="pill">5</span>
+        <span class="pill">3</span>
+      </p>
+      <p>Population mean μ = <b>5</b></p>
+      <table>
+        <thead>
+          <tr>
+            <th>x̄ᵢ</th>
+            <th>μ</th>
+            <th>x̄ᵢ − μ</th>
+            <th>(x̄ᵢ − μ)²</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>4</td><td>5</td><td>-1</td><td>1</td></tr>
+          <tr><td>6</td><td>5</td><td> 1</td><td>1</td></tr>
+          <tr><td>6</td><td>5</td><td> 1</td><td>1</td></tr>
+          <tr><td>5</td><td>5</td><td> 0</td><td>0</td></tr>
+          <tr><td>3</td><td>5</td><td>-2</td><td>4</td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th colspan="3">Sum of squared errors</th><th>7</th></tr>
+        </tfoot>
+      </table>
+      <p>MSE = 7 ÷ 5 = <b>1.40</b></p>
+    </section>
+
+    <!-- Practice -->
+    <section class="card">
+      <h2>Practice Yourself</h2>
+      <p>Numbers (treated as sample means):
+        <span class="pill">3</span><span class="pill">5</span>
+        <span class="pill">8</span><span class="pill">2</span>
+        <span class="pill">7</span>
+      </p>
+      <p>Population mean μ = <b>5</b></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>x̄ᵢ</th>
+            <th>μ</th>
+            <th>x̄ᵢ − μ</th>
+            <th>(x̄ᵢ − μ)²</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>3</td><td><input id="mu1" placeholder="μ"></td><td><input id="d1" placeholder="diff"></td><td><input id="s1" placeholder="square"></td></tr>
+          <tr><td>5</td><td><input id="mu2" placeholder="μ"></td><td><input id="d2" placeholder="diff"></td><td><input id="s2" placeholder="square"></td></tr>
+          <tr><td>8</td><td><input id="mu3" placeholder="μ"></td><td><input id="d3" placeholder="diff"></td><td><input id="s3" placeholder="square"></td></tr>
+          <tr><td>2</td><td><input id="mu4" placeholder="μ"></td><td><input id="d4" placeholder="diff"></td><td><input id="s4" placeholder="square"></td></tr>
+          <tr><td>7</td><td><input id="mu5" placeholder="μ"></td><td><input id="d5" placeholder="diff"></td><td><input id="s5" placeholder="square"></td></tr>
+        </tbody>
+        <tfoot>
+          <tr><th colspan="3">Sum of squares</th><th><input id="sumSquares" placeholder="total"></th></tr>
+        </tfoot>
+      </table>
+      <button class="btn" onclick="checkTable()">Check Table</button>
+      <div id="tableOut" class="result"></div>
+
+      <!-- Compute MSE (gated) -->
+      <p><b>Compute MSE</b></p>
+      <div class="mono">
+        MSE = (<input id="mseSS" placeholder="sum of squares"> ÷
+        <input id="mseDen" placeholder="n">)
+        <button class="btn" onclick="computeMSE()">Compute MSE</button>
+      </div>
+      <div id="gateMsg" class="gate">Please complete and <b>check</b> the table first. Make sure μ, differences, squares, and the total are correct.</div>
+      <div id="mseOut" class="result"></div>
+
+      <!-- HINT: hidden by default; shown only after an incorrect MSE submission -->
+      <div id="hint" class="note" style="margin-top:6px; display:none;">
+        Hint: For the practice set, sum of squares is 26, n = 5 → MSE = <b>5.20</b>.
+      </div>
+
+      <div id="congrats" class="success" style="display:none;">
+        🎉 Nice! You computed the MSE correctly.
+      </div>
+
+      <div style="margin-top:12px;">
+        <button class="btn" onclick="resetPractice()">Reset All Inputs</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // PRACTICE data: x̄_i = [3, 5, 8, 2, 7], μ = 5
+    const correct = {
+      mu: 5,
+      diffs: [-2, 0, 3, -3, 2],
+      squares: [4, 0, 9, 9, 4],
+      sumSquares: 26,
+      n: 5,
+      mse: 5.2
+    };
+
+    const tol = 0.01;
+    const close = (a,b)=>Math.abs(a-b)<=tol;
+
+    function isTableCorrect(){
+      // μ column must all be 5
+      for (let i=1;i<=5;i++){
+        const mu = parseFloat(document.getElementById('mu'+i).value);
+        if (!close(mu, correct.mu)) return false;
+      }
+      // diffs & squares
+      for (let i=1;i<=5;i++){
+        const d = parseFloat(document.getElementById('d'+i).value);
+        const s = parseFloat(document.getElementById('s'+i).value);
+        if (!close(d, correct.diffs[i-1])) return false;
+        if (!close(s, correct.squares[i-1])) return false;
+      }
+      // total
+      const ss = parseFloat(document.getElementById('sumSquares').value);
+      if (!close(ss, correct.sumSquares)) return false;
+      return true;
+    }
+
+    function checkTable(){
+      const ok = isTableCorrect();
+      document.getElementById('tableOut').textContent = ok
+        ? "✅ Table correct!"
+        : "❌ Check the μ column, differences, squares, or the total.";
+      document.getElementById('gateMsg').style.display = ok ? "none" : document.getElementById('gateMsg').style.display;
+      // Hide hint if they fix things before computing again
+      if (ok) document.getElementById('hint').style.display = "none";
+    }
+
+    function computeMSE(){
+      const gate = document.getElementById('gateMsg');
+      const out  = document.getElementById('mseOut');
+      const hint = document.getElementById('hint');
+      const congrats = document.getElementById('congrats');
+
+      if (!isTableCorrect()){
+        gate.style.display = "block";
+        out.textContent = "";
+        congrats.style.display = "none";
+        // keep hint hidden until they submit a wrong MSE (table issues shouldn't show hint)
+        return;
+      } else {
+        gate.style.display = "none";
+      }
+
+      const ss  = parseFloat(document.getElementById('mseSS').value);
+      const den = parseFloat(document.getElementById('mseDen').value);
+
+      if (Number.isNaN(ss) || Number.isNaN(den) || den <= 0){
+        out.textContent = "❌ Please enter both numbers (n must be > 0).";
+        congrats.style.display = "none";
+        hint.style.display = "none"; // don't show hint for missing inputs
+        return;
+      }
+
+      const v = ss / den;
+      out.textContent = "MSE = " + v.toFixed(2);
+
+      if (close(v, correct.mse)) {
+        congrats.style.display = "block";
+        hint.style.display = "none"; // hide hint on success
+      } else {
+        congrats.style.display = "none";
+        hint.style.display = "block"; // show hint only after a wrong MSE submission
+      }
+    }
+
+    function resetPractice(){
+      [
+        'mu1','mu2','mu3','mu4','mu5',
+        'd1','d2','d3','d4','d5',
+        's1','s2','s3','s4','s5',
+        'sumSquares','mseSS','mseDen'
+      ].forEach(id=>{
+        const el=document.getElementById(id); if(el) el.value="";
+      });
+      ['tableOut','mseOut'].forEach(id=>{
+        const el=document.getElementById(id); if(el) el.textContent="";
+      });
+      document.getElementById('congrats').style.display="none";
+      document.getElementById('gateMsg').style.display="none";
+      document.getElementById('hint').style.display="none"; // hide hint on reset
+    }
+  </script>
+</body>
+</html>
